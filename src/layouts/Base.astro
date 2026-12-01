@@ -1,6 +1,6 @@
 ---
 
-interface Props { title: string; description: string; jsonLd?: object; active?: 'home' | 'experience' | 'work'; noindex?: boolean }
+interface Props { title: string; description: string; jsonLd?: object; active?: 'home' | 'experience' | 'work' | 'apps'; noindex?: boolean }
 const { title, description, jsonLd, active, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;

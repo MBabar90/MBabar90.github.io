@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-const jsonLd = {"@context":"https://schema.org","@type":"Person","name":"Muhammad Babar","jobTitle":"Data & BI Consultant","url":"https://mbabar90.github.io/","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/mubabar90","https://www.credly.com/users/muhammad-babar90","https://apexpaths.co"]};
+const jsonLd = {"@context":"https://schema.org","@type":"Person","name":"Muhammad Babar","jobTitle":"Data & BI Consultant","url":"https://mbabar90.github.io/","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/mubabar90","https://www.credly.com/users/muhammad-babar90","https://apexpaths.co"]};
 import body from '../content/index.html?raw';
 ---
-<Base title="Muhammad Babar · Data & BI Consultant" description="Data and BI consultant in Lahore with 10+ years in actuarial and people analytics. Power BI, Power Query, Qlik, Alteryx and Python. Open to freelance, contract, part-time and full-time work." active="home" jsonLd={jsonLd}>
+<Base title="Muhammad Babar · Data & BI Consultant" description="Data and BI consultant with 10+ years in actuarial and people analytics, and founder of ApexPaths. Power BI, Power Query, Qlik, Alteryx and Python. Open to freelance, contract and full-time roles." active="home" jsonLd={jsonLd}>
 <Fragment set:html={body} />
 </Base>
