@@ -1,0 +1,102 @@
+/* ID: UI-02 tokens | Author: ui | Date (UTC): 2026-12-14 | Status: final
+   Related: _team\31-ui-designer\Reports\UI-02_2026-12-14_ui_design-system.md, directions\direction-d-v3.html (approved look)
+   Files touched: system\tokens.css (new)
+   ApexPaths design tokens (Direction D v3 "alive"). One file, loaded first, before components.css.
+   Fonts: SIL OFL 1.1 (see UI-02 §2). Load only these two WOFF2 files. */
+
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  /* ---- Neutrals (light base) ---- */
+  --ink:#081022;          /* text, primary button, dark band background */
+  --t2:#4B5567;           /* body text on white: 7.6:1 */
+  --t3:#5F6878;           /* small print, captions: 5.6:1 */
+  --line:#E4E8EE;         /* card borders, rules */
+  --canvas:#F5F7FA;       /* footer, alternate section tint */
+  --white:#FFFFFF;
+  --navy:#081022;         /* dark band */
+  --on-navy:#F2F5FA;      /* headings on the dark band */
+  --on-navy-2:#C9D2E3;    /* body on the dark band: 10.4:1 */
+  --link-on-navy:#8EC5FF; /* links on the dark band: 6.4:1 at the brightest glow */
+
+  /* ---- Status colours (chips) ---- */
+  --ok-fg:#14633A;   --ok-bg:#E3F4EA;    /* Free to use / Free to download: 6.4:1 */
+  --soon-fg:#4B5567; --soon-bg:#EEF1F5;  /* Coming soon, licence and paid chips: 6.6:1 */
+  --off-fg:#5B6475;  --off-bg:#EEF1F5;   /* greyed buy buttons (Pricing, Plans): 5.2:1 (UI-02 said 5.3; measured in R2) */
+  --note-fg:#7A4B00; --note-bg:#FFF3D6;  /* review tags ("owner to pick", "sample data"): 6.7:1 */
+
+  /* ---- One accent per app. Use through the .a-<app> classes, never raw. ----
+     -c  : brand colour (buttons with white text, chips, trails)
+     -g  : glow (mesh light, card art highlight, dark-band glow; never for text on white)
+     -1/-2: gradient start/end of the card art
+     -t  : the colour for TEXT on white (links, labels): AA 4.5+
+     -bg : the pale tint behind a showcase                                   */
+  --fs-c:#0B6478; --fs-g:#22B3C9; --fs-1:#0B6478; --fs-2:#063845; --fs-t:#0B6478; --fs-bg:#E7F5F7; /* white on -c 6.76 */
+  --cf-c:#D4A537; --cf-g:#F0C04F; --cf-1:#B07D12; --cf-2:#4A3305; --cf-t:#8A6410; --cf-bg:#FBF3DF; /* ink on -c 8.34 (gold button takes INK text) */
+  --dp-c:#CB022E; --dp-g:#FF4D6D; --dp-1:#B0022A; --dp-2:#4A0012; --dp-t:#CB022E; --dp-bg:#FDECEF; /* white on -c 5.85 */
+  --av-c:#0047AB; --av-g:#4D8DFF; --av-1:#0047AB; --av-2:#071C4A; --av-t:#0047AB; --av-bg:#EAF1FD; /* white on -c 8.44 */
+  --ap-c:#081022; --ap-g:#4D8DFF; --ap-1:#16234A; --ap-2:#081022; --ap-t:#0047AB; --ap-bg:#F2F5FA; /* the studio itself (story, founders, legal) */
+  /* Portfolio (MBabar90.github.io) personal accent: "founder violet". Not an app colour. */
+  --me-c:#5B3FD3; --me-g:#A898FF; --me-1:#5B3FD3; --me-2:#24135F; --me-t:#5B3FD3; --me-bg:#F1EEFF;  /* white on -c 6.78; -g on navy 7.77 */
+
+  /* Short names kept from the approved sample (components.css uses them) */
+  --fs:var(--fs-c); --cf:var(--cf-t); --cfg:var(--cf-c); --dp:var(--dp-c); --av:var(--av-c);
+
+  /* ---- Type ---- */
+  --head:"Plus Jakarta Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --body:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --step-display:clamp(2.9rem,1.5rem + 5.6vw,6.6rem);   /* home H1 / app H1: 46 → 106 px */
+  --step-sub-display:clamp(2.4rem,1.4rem + 3.6vw,4.4rem);/* sub-page H1, portfolio name */
+  --step-h2:clamp(2.1rem,1.3rem + 2.8vw,3.6rem);         /* section H2: 34 → 58 px */
+  --step-h3-lg:clamp(1.6rem,1.1rem + 1.6vw,2.4rem);      /* hero switcher line, closing H2 on small bands */
+  --step-h3:1.3rem;                                       /* card and feature H3 */
+  --step-lede:clamp(1.1rem,1rem + .45vw,1.32rem);
+  --step-body:1.0625rem;  /* 17 px */
+  --step-small:.875rem;   /* 14 px: captions, micro lines */
+  --step-tiny:.75rem;     /* 12 px: chips only */
+  --lh-tight:1.04; --lh-head:1.12; --lh-body:1.6;
+  --track-display:-.05em; --track-h2:-.04em; --track-h3:-.02em;
+  --measure:40rem;        /* longest line for body text */
+  --measure-legal:44rem;
+
+  /* ---- Space (4 px base; section rhythm grows with the screen) ---- */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --section:clamp(4.5rem,9vw,8rem);   /* padding above and below a section */
+  --gap-cards:clamp(1rem,1.5vw,1.5rem);
+  --wrap:1360px; --gutter:clamp(1.25rem,4vw,3rem);
+
+  /* ---- Radii ---- */
+  --r-chip:999px; --r-btn:999px; --r-sm:10px; --r-md:18px; --r-lg:24px; --r-xl:28px; --r-2xl:32px;
+
+  /* ---- Shadows (screens take the app's deep colour in their glow) ---- */
+  --sh-card:0 1px 0 rgba(8,16,34,.04);
+  --sh-lift:0 30px 60px -30px rgba(8,16,34,.35);
+  --sh-frame:0 0 0 1px rgba(8,16,34,.08),0 40px 90px -40px var(--a2,#071C4A),0 30px 60px -40px rgba(8,16,34,.4);
+  --sh-glass:0 20px 50px -30px rgba(8,16,34,.35);
+
+  /* ---- Motion ---- */
+  --ease:cubic-bezier(.2,.7,.2,1);        /* default: fades, moves, colour */
+  --spring:cubic-bezier(.34,1.3,.5,1);    /* small overshoot: chips, toggles, fanned cards */
+  --t-fast:300ms;   /* hover, focus, chip swap */
+  --t-mid:500ms;    /* card lift, tab change */
+  --t-slow:900ms;   /* reveals, panel crossfade, mesh colour */
+  --t-draw:1800ms;  /* a trail drawing itself, once */
+  --stagger:90ms;   /* between siblings in a reveal */
+  --step-dwell:3200ms;  /* showcase stepper, per step, plays once */
+  --switch-dwell:4600ms;/* hero switcher autoplay, per app, plays once */
+}
+
+/* App colour sets. Put one class on a section or card; every component reads --a… */
+.a-finstride {--a:var(--fs-c);--ag:var(--fs-g);--a1:var(--fs-1);--a2:var(--fs-2);--at:var(--fs-t);--abg:var(--fs-bg);--aon:#fff}
+.a-certiforge{--a:var(--cf-c);--ag:var(--cf-g);--a1:var(--cf-1);--a2:var(--cf-2);--at:var(--cf-t);--abg:var(--cf-bg);--aon:var(--ink)}
+.a-datapulse {--a:var(--dp-c);--ag:var(--dp-g);--a1:var(--dp-1);--a2:var(--dp-2);--at:var(--dp-t);--abg:var(--dp-bg);--aon:#fff}
+.a-actuvista {--a:var(--av-c);--ag:var(--av-g);--a1:var(--av-1);--a2:var(--av-2);--at:var(--av-t);--abg:var(--av-bg);--aon:#fff}
+.a-studio    {--a:var(--ap-c);--ag:var(--ap-g);--a1:var(--ap-1);--a2:var(--ap-2);--at:var(--ap-t);--abg:var(--ap-bg);--aon:#fff}
+.a-me        {--a:var(--me-c);--ag:var(--me-g);--a1:var(--me-1);--a2:var(--me-2);--at:var(--me-t);--abg:var(--me-bg);--aon:#fff}
+
+/* Reduced motion: every token collapses; components also check the .motion class (set only when allowed). */
+@media (prefers-reduced-motion:reduce){
+  :root{--t-fast:0ms;--t-mid:0ms;--t-slow:0ms;--t-draw:0ms;--stagger:0ms}
+  html{scroll-behavior:auto}
+}

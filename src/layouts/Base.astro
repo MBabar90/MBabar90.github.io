@@ -1,36 +1,49 @@
 ---
-
-interface Props { title: string; description: string; jsonLd?: object; active?: 'home' | 'experience' | 'work' | 'apps'; noindex?: boolean }
-const { title, description, jsonLd, active, noindex } = Astro.props;
+import { createHash } from 'node:crypto';
+import headInline from '../content/head-inline.js?raw';
+interface Props { title: string; description: string; jsonLd?: object; noindex?: boolean; bodyAttrs?: string }
+const { title, description, jsonLd, noindex, bodyAttrs = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
+const hash = createHash('sha256').update(headInline).digest('base64');
+const attrs: Record<string, string> = {};
+for (const m of bodyAttrs.matchAll(/([a-z-]+)="([^"]*)"/g)) attrs[m[1]] = m[2];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content={`default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-${hash}' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'`} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="stylesheet" href="/assets/site.css" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/components.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Muhammad Babar" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Babar, Data & BI consultant" />
-    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Muhammad Babar" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Muhammad Babar, founder of ApexPaths and data and BI consultant" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+      </>
+    )}
+    <script is:inline set:html={headInline}></script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body>
+  <body {...attrs}>
     <slot />
     <script src="/assets/site.js" defer></script>
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8aa1e2a51f384b00a05613bac1acd34d"}'></script>
