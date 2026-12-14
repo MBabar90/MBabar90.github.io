@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { stamp } from '../data/apps';
 import body from '../content/experience.html?raw';
+import meta from '../content/experience.meta.json';
+import jsonLd from '../content/experience.jsonld.json';
 ---
-<Base title="Experience · Muhammad Babar" description="Roles at SHMA Consulting and Engro Corporation, now freelance and building apps under ApexPaths. Full role history, toolkit and credentials." active="experience">
-<Fragment set:html={body} />
+<Base title={meta.title} description={meta.description} bodyAttrs={meta.bodyAttrs} jsonLd={jsonLd}>
+<Fragment set:html={stamp(body)} />
 </Base>

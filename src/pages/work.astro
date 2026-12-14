@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { stamp } from '../data/apps';
 import body from '../content/work.html?raw';
+import meta from '../content/work.meta.json';
+import jsonLd from '../content/work.jsonld.json';
 ---
-<Base title="Case studies · Muhammad Babar" description="Eight projects told as problem, method and result: the apps FINSTRIDE, CERTIFORGE, DATAPULSE and ACTUVISTA, then Employee 360, automated HR reporting, ADNIC actuarial work and Alteryx automation." active="work">
-<Fragment set:html={body} />
+<Base title={meta.title} description={meta.description} bodyAttrs={meta.bodyAttrs} jsonLd={jsonLd}>
+<Fragment set:html={stamp(body)} />
 </Base>

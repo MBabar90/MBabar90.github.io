@@ -1,20 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import nav from '../content/nav.html?raw';
-import tail from '../content/tail.html?raw';
+import body from '../content/404.html?raw';
+import meta from '../content/404.meta.json';
 ---
-<Base title="Page not found · Muhammad Babar" description="This page doesn’t exist." noindex>
-<Fragment set:html={nav} />
-<main id="main">
-<section class="page-hero dark nf">
-  <div class="wrap">
-    <span class="eyebrow">Error</span>
-    <div class="code" aria-hidden="true">404</div>
-    <h1>This path doesn't lead anywhere.</h1>
-    <p>The page may have moved. The site has four pages: home, case studies, apps and experience.</p>
-    <div class="cta"><a class="btn solid" href="/">Go home</a><a class="btn" href="/work/">Case studies</a><a class="btn" href="/apps/">Apps</a></div>
-  </div>
-</section>
-</main>
-<Fragment set:html={tail} />
+<Base title={meta.title} description={meta.description} bodyAttrs={meta.bodyAttrs} noindex>
+<Fragment set:html={body} />
 </Base>

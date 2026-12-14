@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { stamp } from '../data/apps';
 import body from '../content/apps.html?raw';
+import meta from '../content/apps.meta.json';
+import jsonLd from '../content/apps.jsonld.json';
 ---
-<Base title="Apps · Muhammad Babar" description="Four apps built under ApexPaths: FINSTRIDE, a budget and money manager; CERTIFORGE, for unlimited certificates and email automation; DATAPULSE, customizable dashboards; and ACTUVISTA, a full P&C reserving application." active="apps">
-<Fragment set:html={body} />
+<Base title={meta.title} description={meta.description} bodyAttrs={meta.bodyAttrs} jsonLd={jsonLd}>
+<Fragment set:html={stamp(body)} />
 </Base>

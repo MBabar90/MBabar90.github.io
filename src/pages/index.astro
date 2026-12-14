@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-const jsonLd = {"@context":"https://schema.org","@type":"Person","name":"Muhammad Babar","jobTitle":"Data & BI Consultant","url":"https://mbabar90.github.io/","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.linkedin.com/in/mubabar90","https://www.credly.com/users/muhammad-babar90","https://apexpaths.co"]};
+import { stamp } from '../data/apps';
 import body from '../content/index.html?raw';
+import meta from '../content/index.meta.json';
+import jsonLd from '../content/index.jsonld.json';
 ---
-<Base title="Muhammad Babar · Data & BI Consultant" description="Data and BI consultant with 10+ years in actuarial and people analytics, and founder of ApexPaths. Power BI, Power Query, Qlik, Alteryx and Python. Open to freelance, contract and full-time roles." active="home" jsonLd={jsonLd}>
-<Fragment set:html={body} />
+<Base title={meta.title} description={meta.description} bodyAttrs={meta.bodyAttrs} jsonLd={jsonLd}>
+<Fragment set:html={stamp(body)} />
 </Base>
