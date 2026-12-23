@@ -4,7 +4,7 @@ import headInline from '../content/head-inline.js?raw';
 interface Props { title: string; description: string; jsonLd?: object; noindex?: boolean; bodyAttrs?: string }
 const { title, description, jsonLd, noindex, bodyAttrs = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL('/og.png?v=20261223', Astro.site).href;
 const hash = createHash('sha256').update(headInline).digest('base64');
 const attrs: Record<string, string> = {};
 for (const m of bodyAttrs.matchAll(/([a-z-]+)="([^"]*)"/g)) attrs[m[1]] = m[2];
@@ -19,6 +19,7 @@ for (const m of bodyAttrs.matchAll(/([a-z-]+)="([^"]*)"/g)) attrs[m[1]] = m[2];
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Muhammad Babar" />
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/tokens.css" />
@@ -28,13 +29,16 @@ for (const m of bodyAttrs.matchAll(/([a-z-]+)="([^"]*)"/g)) attrs[m[1]] = m[2];
       <>
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Muhammad Babar" />
+        <meta property="article:author" content="Muhammad Babar" />
+        <meta name="publish_date" property="og:publish_date" content="2026-11-04T06:51:22Z" />
+        <meta property="article:published_time" content="2026-11-04T06:51:22Z" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Muhammad Babar, founder of ApexPaths and data and BI consultant" />
+        <meta property="og:image:alt" content="Muhammad Babar, data and BI consultant, trained as an actuary" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
